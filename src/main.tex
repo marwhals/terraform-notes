@@ -1,0 +1,115 @@
+%! Author = Marjan
+%! Date = 02/07/2026
+
+% Preamble
+\documentclass[11pt]{book}
+
+% Packages
+\usepackage{amsmath}    % For math symbols and equations
+\usepackage{graphicx}   % For including graphics
+\usepackage{geometry}   % For adjusting page layout
+\usepackage{fancyhdr}   % For custom headers/footers
+\usepackage{hyperref}   % For hyperlinks
+\usepackage{listings}   % For code listing
+\usepackage{lipsum}     % For placeholder text (to test layout)
+\usepackage{helvet}
+\usepackage{arydshln}
+\usepackage{tikz}        % For creating diagrams and drawing
+\usetikzlibrary{
+    positioning,
+    arrows.meta,
+    shapes,
+    fit,
+    backgrounds,
+    calc
+}
+\usepackage{pgfplots}    % For plotting graphs
+\usepackage{wasysym}
+\usepackage{float}
+\usepackage{coptic}
+\usepackage{xcolor}
+\usepackage{tweaklist}
+\usepackage{tikzexternal}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{arydshln}
+\usepackage{arydshln}
+
+% Define YAML language
+\lstdefinelanguage{yaml}{
+    keywords={true,false,null,y,n},
+    keywordstyle=\color{blue}\bfseries,
+    basicstyle=\ttfamily\small,
+    comment=[l]{\#},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red},
+    morestring=[b]",
+    morestring=[b]',
+    sensitive=false
+}
+
+
+% Terminal
+\lstdefinelanguage{terminal}{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{black!5},
+    frame=single,
+    columns=fullflexible
+}
+
+
+% AWS icon command
+\newcommand{\awsicon}[4]{
+    \node (#1) at #2 {
+        \begin{tabular}{c}
+        \includegraphics[width=1.8cm]{#3} \\
+        #4
+        \end{tabular}
+    };
+}
+
+\tikzset{
+    awsarrow/.style={
+        -{Latex[length=3mm]},
+        thick,
+        draw=awsorange
+    }
+}
+
+%\usepackage{amstex} % Helvetica as a sans-serif font alternative
+\renewcommand{\rmdefault}{phv} % Set the default font family to Helvetica
+
+% Set page margins (A4 paper)
+\geometry{top=1in, bottom=1in, left=1in, right=1in}
+
+% Set up the header
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Terraform Notes}
+\fancyhead[C]{Your Name}
+\fancyhead[R]{\thepage}
+% Document
+
+% Document
+\begin{document}
+% Title Page
+    \begin{titlepage}
+        \centering
+        \vspace*{2in}
+        \Huge \textbf{Terraform Notes}
+        \vfill
+        \Large Your Name
+        \vfill
+        \Large Date: %\today
+    \end{titlepage}
+
+    \newpage
+
+    \tableofcontents
+    \newpage
+
+    \chapter{Notes info}
+    A set of notes on Terraform
+
+
+\end{document}
